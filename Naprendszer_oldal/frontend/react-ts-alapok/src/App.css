@@ -1,0 +1,92 @@
+*{
+  padding: 0px;
+  margin: 0px;
+}
+nav{
+  background-color: rgb(164, 190, 219);
+  
+  justify-content: center;
+  width: 100%;
+  
+}
+
+nav a:hover{
+  text-decoration: underline;
+}
+nav a {
+  color: #000000;
+  text-decoration: none;
+  font-weight: 500;
+  margin: 10px;
+  transition: color 0.2s;
+  
+}
+.start {
+  background-image: url('./img/solar-system.jpg');
+  background-position: center;
+ 
+  min-height: 100vh;
+  
+  
+}
+.start h1{
+  color:aliceblue;
+  background-color: rgba(136, 178, 194, 0.2);
+  text-align: left;
+  padding: 10px;
+
+
+}
+@media (min-width: 768px) {
+  .start {
+      min-height: calc(100vh - 4rem);
+  }
+}
+
+.start .btn {
+  width: 14rem;
+}
+
+.start .row {
+  margin-top: 60vh;
+  padding: 10px;
+}
+
+@media (max-width: 575px) {
+  .start .row .col-12{
+      margin: 2vh 0;
+  }
+
+  .start .row {
+      margin-top: 35vh;
+  }
+
+  .start .row .btn {
+      min-width: 15rem;
+      font-size: 1rem;
+  }    
+}
+
+.start .row .btn {
+  min-width: calc(100% - 4rem);
+  font-size: 1.7vw;
+}
+
+.container {
+  background-color: rgb(164, 190, 219);
+  min-height: 100vh;
+  max-width: 210vh;
+}
+
+.container nav.navbar ul.navbar-nav li.nav-item a.active{
+  color: rgb(200, 200, 200);
+  
+}
+
+.card-header {
+  color: rgb(200, 200, 200);    
+}
+
+.card-text {
+  text-align: justify;
+}
