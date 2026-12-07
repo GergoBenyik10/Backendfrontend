@@ -1,6 +1,7 @@
 const express = require('express');
 const app = express();
 const mysql = require('mysql2/promise');
+const cors = require('cors');
 
 const con = mysql.createPool({
 port:3307,
@@ -10,10 +11,13 @@ database:"naprendszer",
 password:""
 });
 app.use(express.json());
+app.use(cors({
+    origin: "http://localhost:5173"
+  }));
 
 app.get('/bolygok', async (reg,res) =>{
 try{
-    const query = "SELECT * FROM bolygok";
+    const query = "SELECT * FROM bolygok INNER JOIN bolygo_tipusok ON bolygok.tipus_id = bolygo_tipusok.tipus_id";
 const [rows] = await con.query(query);
 res.json(rows);
 res.status(200).json({message: "Az adatok lekérése sikeres"});

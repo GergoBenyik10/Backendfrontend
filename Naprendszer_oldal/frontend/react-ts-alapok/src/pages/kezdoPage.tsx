@@ -17,7 +17,7 @@ export function KezdoPage() {
                 <a className="btn btn-secondary " >Égitest törlése</a>
             </div>
             <div className="col-12 col-sm-6 text-center">
-                <a className="btn btn-secondary " href="UjbolygoPage">Új égitest rögzítése</a>
+                <a className="btn btn-secondary "  >Új égitest rögzítése</a>
             </div>
         </div>
     </div>
