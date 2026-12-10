@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect,useState } from "react";
 import { API_BASE_URL, type bolygok } from "../types/api";
 import {BolygokTable} from "../components/BolygokTable";
 
@@ -11,7 +11,7 @@ export function OsszesbolygoPage() {
     setBetoltes(true);
     setHiba(null);
     try {
-      const res = await fetch(`${API_BASE_URL}/bolygok`);
+      const res = await fetch(`http://localhost:3000/bolygok`);
       if (!res.ok) throw new Error(`HTTP hiba: ${res.status}`);
       const json: bolygok[] = await res.json();
       setAdatok(json);
@@ -21,10 +21,14 @@ export function OsszesbolygoPage() {
       setBetoltes(false);
     }
   };
-
+  useEffect(() => {
+    apiHivas();
+  }, []);
   return (
         <div className="row">
+          
            <BolygokTable adatok={adatok}></BolygokTable>
+           
       </div>
   );
 }
