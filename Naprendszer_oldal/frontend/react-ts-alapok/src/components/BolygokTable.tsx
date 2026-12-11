@@ -1,8 +1,10 @@
 import type { bolygok } from "../types/api";
 import "bootstrap/dist/css/bootstrap.css";
+import type {bolygo} from "../pages/ujbolygoPage"
 
 interface BolygokTableProps {
-  adatok: bolygok[];
+  adatok: bolygo[];
+  onUjBolygo: () => void;
 }
 
 export function BolygokTable({ adatok }: BolygokTableProps) {

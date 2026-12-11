@@ -25,10 +25,10 @@ export function OsszesbolygoPage() {
     apiHivas();
   }, []);
   return (
-        <div className="row">
+  <div className="row">
           
-           <BolygokTable adatok={adatok}></BolygokTable>
+  <BolygokTable adatok={adatok}></BolygokTable>
            
-      </div>
+  </div>
   );
 }
