@@ -1,6 +1,8 @@
 const express = require('express');
 const app = express();
 const mysql = require('mysql2/promise');
+const cors = require('cors');
+
 
 const con = mysql.createPool({
 port:3307,
@@ -9,10 +11,12 @@ password:"",
 database:"rock_zenekarok_70s",
 user:"root"
 });
+app.use(express.json());
+app.use(cors());
 
 app.get("/zenekar", async (reg,res) =>{
 try{
-    const query =("SELECT * FROM zenekarok;");
+    const query =("SELECT * FROM zenekarok INNER JOIN stilusok ON zenekarok.stilus_id = stilusok.id;");
 const [rows] = await con.query(query)
 res.json(rows)
 res.status(200).json({Message:"Az adatok sikeresen megjelentek."})
