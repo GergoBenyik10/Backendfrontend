@@ -1,6 +1,4 @@
-import { useState } from "react";
-import { API_BASE_URL, type bolygok } from "../types/api";
-import {BolygokTable} from "../components/BolygokTable";
+import { NavLink } from 'react-router-dom';
 
 export function KezdoPage() {
   
@@ -13,11 +11,15 @@ export function KezdoPage() {
         <h1 className="text-left pt-2 pt-lg-5">A naprendszer bolygói</h1>
         
         <div className="row">
-            <div className="col-12 col-sm-6 text-center">
-                <a className="btn btn-secondary " >Égitest törlése</a>
+            <div className="col-12 col-sm-6 text-center">     
+          <NavLink className="btn btn-secondary " to="/torles/:word" end>
+            Égitest törlése
+          </NavLink>
             </div>
             <div className="col-12 col-sm-6 text-center">
-                <a className="btn btn-secondary "  >Új égitest rögzítése</a>
+                <NavLink className="btn btn-secondary " to="/ujbolygo" end>
+            Új égitest feltöltése
+          </NavLink>
             </div>
         </div>
     </div>

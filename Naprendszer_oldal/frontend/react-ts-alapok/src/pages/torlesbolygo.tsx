@@ -25,12 +25,7 @@ export function TorlesbolygoPage() {
   return (
     <section>
       
-      <div className="mb-3">
-        <button className="btn btn-primary" onClick={apiHivas} disabled={betoltes}>
-          {betoltes ? "Betöltés..." : "API meghívása (GET /torles/:word)"}
-        </button>
-      </div>
-      {hiba && <div className="alert alert-danger">{hiba}</div>}
+      
       <TorlesBolygoTable adatok={adatok} />
     </section>
   );
